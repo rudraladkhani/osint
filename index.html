@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>osint.in · Minimal OSINT Directory for India</title>
+  <meta name="description" content="A clean, minimal white directory of OSINT tools extracted from OSINT Framework and organized for India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Delicate soft pastel top glow on pure white canvas -->
+  <div class="ambient-aura" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" id="brandHome" title="Back to Overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L14.4 8.6L20.5 11L14.4 13.4L12 19.5L9.6 13.4L3.5 11L9.6 8.6L12 2.5Z" fill="currentColor"/>
+            <circle cx="19" cy="5" r="1.8" fill="currentColor" opacity="0.65"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">osint<span class="brand-dot">.</span>in</span>
+          <span class="brand-sub">India-ready directory</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="stat-pill hide-mobile" id="headerCountPill">971 tools</span>
+        <a href="#creator" class="nav-pill hide-mobile" title="Meet the creator">
+          <span>Creator</span>
+        </a>
+        <button type="button" class="nav-pill" id="savedNavBtn" title="View saved favorites">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>Saved</span>
+          <span class="saved-badge" id="savedCount">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="infoBtn" title="About data & live link check" aria-label="About data and live link check">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell" id="top">
+    <!-- Clean Hero Section -->
+    <section class="hero">
+      <div class="hero-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Curated from <strong>osintframework.com</strong></span>
+        <span class="kicker-sep">·</span>
+        <span>33 clean categories</span>
+      </div>
+
+      <h1 class="hero-title">
+        Every useful OSINT site,<br />
+        <span class="hero-accent">clean &amp; sorted for India.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Explore India-relevant and global investigation websites in one calm, minimal white workspace.
+        Non-India regional portals and known retired links have been tidied away.
+      </p>
+
+      <!-- Rounded Search Pill -->
+      <div class="search-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search tools, domains, or categories… (e.g. truecaller, telegram, whois)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <!-- Scope & Quick Filter Chips -->
+      <div class="filter-bar" role="tablist" aria-label="Filter tools">
+        <button type="button" class="scope-chip is-active" data-scope="all">
+          <span>All Tools</span>
+          <span class="chip-count" id="countAll">0</span>
+        </button>
+        <button type="button" class="scope-chip" data-scope="india">
+          <span>🇮🇳 India Picks</span>
+          <span class="chip-count" id="countIndia">0</span>
+        </button>
+        <button type="button" class="scope-chip" data-scope="web">
+          <span>🌐 Web Apps</span>
+          <span class="chip-count" id="countWeb">0</span>
+        </button>
+        <button type="button" class="scope-chip" data-scope="local">
+          <span>🛠️ Local Tools</span>
+          <span class="chip-count" id="countLocal">0</span>
+        </button>
+        <button type="button" class="scope-chip" data-scope="saved">
+          <span>⭐ Saved</span>
+          <span class="chip-count" id="countSavedChip">0</span>
+        </button>
+      </div>
+
+      <!-- Soft honesty strip -->
+      <div class="status-strip" id="statusStrip">
+        <span class="status-dot-soft" aria-hidden="true"></span>
+        <span>Live HTTP checks weren't run automatically in this session —</span>
+        <button type="button" class="status-link" id="openVerifyBtn">see how to verify links locally</button>
+      </div>
+    </section>
+
+    <!-- Mobile Horizontal Category Scroller -->
+    <nav class="mobile-cats" id="mobileCats" aria-label="Categories"></nav>
+
+    <!-- Main Content Layout: Clean Sticky Sidebar + Airy Card Canvas -->
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Category navigation">
+        <div class="sidebar-sticky">
+          <div class="sidebar-label">Browse</div>
+          <div class="sidebar-list" id="sidebarCategories"></div>
+
+          <div class="sidebar-legend">
+            <div class="sidebar-label">Legend</div>
+            <div class="legend-row"><span class="badge badge-india">🇮🇳 India</span> Directly India-focused</div>
+            <div class="legend-row"><span class="badge badge-pop">IN Pick</span> Widely used in India</div>
+            <div class="legend-row"><span class="badge badge-t">T</span> Local / CLI tool</div>
+            <div class="legend-row"><span class="badge badge-r">R</span> Needs sign-up</div>
+            <div class="legend-row"><span class="badge badge-d">D</span> Google dork</div>
+            <div class="legend-row"><span class="badge badge-m">M</span> Edit URL manually</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-canvas">
+        <!-- Toolbar above results -->
+        <div class="results-toolbar">
+          <div class="results-heading-group">
+            <h2 class="results-title" id="resultsTitle">Overview</h2>
+            <p class="results-subtitle" id="resultsSubtitle"></p>
+          </div>
+
+          <div class="toolbar-controls">
+            <select id="sortSelect" class="sort-select" aria-label="Sort tools">
+              <option value="featured">Sort: India First</option>
+              <option value="az">Sort: A → Z</option>
+              <option value="za">Sort: Z → A</option>
+              <option value="domain">Sort: Domain</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="View mode">
+              <button type="button" class="view-btn is-active" data-view="grid" title="Card grid view" aria-label="Grid view">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+              </button>
+              <button type="button" class="view-btn" data-view="list" title="Compact list view" aria-label="List view">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="8" y1="6" x2="21" y2="6"/>
+                  <line x1="8" y1="12" x2="21" y2="12"/>
+                  <line x1="8" y1="18" x2="21" y2="18"/>
+                  <circle cx="4" cy="6" r="1" fill="currentColor"/>
+                  <circle cx="4" cy="12" r="1" fill="currentColor"/>
+                  <circle cx="4" cy="18" r="1" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Overview Bento Grid (shown on Overview) -->
+        <section id="categoryBentoSection" class="bento-section" aria-label="Categories overview">
+          <div class="bento-grid" id="categoryBentoGrid"></div>
+        </section>
+
+        <!-- Tool Cards / Grouped Subcategories Container -->
+        <section id="toolsContainer" class="tools-container"></section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-emoji" aria-hidden="true">🫧</div>
+          <h3>Nothing matched that filter</h3>
+          <p id="emptyDesc">Try a shorter keyword or clear your filters to browse all categories.</p>
+          <button type="button" class="pill-primary" id="resetFiltersBtn">Reset filters</button>
+        </div>
+
+        <!-- Load more button for large views -->
+        <div class="load-more-wrap" id="loadMoreWrap" hidden>
+          <button type="button" class="pill-ghost" id="loadMoreBtn">Show more tools</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Creator / Made By Section -->
+    <section class="creator-section" id="creator" aria-label="About the creator">
+      <div class="creator-card">
+        <div class="creator-photo-wrap">
+          <div class="creator-ring">
+            <img
+              src="creator.jpg?v=2"
+              alt="Rudra Pratap Singh"
+              class="creator-photo"
+              loading="lazy"
+            />
+          </div>
+          <span class="creator-sparkle" aria-hidden="true">✨</span>
+        </div>
+
+        <div class="creator-content">
+          <div class="creator-eyebrow">Made by</div>
+          <h2 class="creator-name">Rudra Pratap Singh</h2>
+          <div class="creator-badges">
+            <span class="creator-role-pill">🛡️ CyberSecurity Student</span>
+          </div>
+          <p class="creator-bio">
+            Curated this calm, minimal OSINT directory so India-ready investigation and security tools stay easy to browse in one place.
+          </p>
+        </div>
+
+        <div class="creator-actions">
+          <a
+            href="https://www.linkedin.com/in/rudraladkhani"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="linkedin-btn"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+            <span>Connect on LinkedIn</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span class="brand-name footer-brand">osint<span class="brand-dot">.</span>in</span>
+          <span class="footer-note">Made by <a href="#creator">Rudra Pratap Singh</a> · Data extracted from <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer">OSINT Framework</a> · Use responsibly &amp; legally under Indian law (IT Act / DPDP Act).</span>
+        </div>
+        <div class="footer-stats" id="footerStats"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Info / Live Verification Modal -->
+  <div class="modal-backdrop" id="infoModal" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">About this Directory</h3>
+          <p class="modal-sub">Data source, India filtering &amp; link verification</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <div class="mini-stat-grid" id="modalStatsGrid"></div>
+
+        <div class="modal-callout">
+          <strong>Important note on live links</strong>
+          <p>
+            All links were extracted directly from <code>osintframework.com/arf.json</code>. Obvious non-India country-only portals (US, UK, Canada, EU, China, Russia, etc.) and known retired websites were removed automatically.
+          </p>
+          <p>
+            Because automated bulk HTTP checks were not run during creation, run the bundled script inside this folder anytime to live-check every URL and remove dead sites automatically:
+          </p>
+          <div class="code-copy-box">
+            <code id="verifyCmd">python3 verify_links.py</code>
+            <button type="button" class="copy-mini-btn" id="copyVerifyCmdBtn">Copy</button>
+          </div>
+          <p class="modal-hint">After running, simply refresh this page — <code>data.js</code> updates automatically with live results.</p>
+        </div>
+
+        <p class="modal-ethics">
+          <strong>Ethical use:</strong> This directory links only to publicly available tools for defensive security, journalism, research, and lawful investigation.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top floating pill -->
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Scroll back to top" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"/>
+      <polyline points="5 12 12 5 19 12"/>
+    </svg>
+  </button>
+
+  <!-- Soft toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
